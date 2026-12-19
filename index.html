@@ -7,29 +7,35 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,serif;color:#f5f3ff;background:#0e0a1a;min-height:100vh;padding:28px 16px 40px;display:flex;flex-direction:column;align-items:center}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 50% 0%,rgba(139,92,246,0.28),transparent 70%),#0e0a1a}
-.top{text-align:center;margin-bottom:22px}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 50% 0%,rgba(139,92,246,0.25),transparent 70%),#0e0a1a}
+.top{text-align:center;margin-bottom:20px}
 .top span{font-size:11px;letter-spacing:4px;color:#a78bfa;text-transform:uppercase}
 .top h1{font-size:30px;margin:8px 0 4px;font-weight:400;letter-spacing:1px}
 .top p{color:#9d94b8;font-size:13px;margin:0;font-family:sans-serif}
+.fav{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,0.18);border:1px solid rgba(167,139,250,0.4);padding:7px 14px;border-radius:20px;font-family:sans-serif;font-size:12px;color:#ddd6fe}
+.fav b{color:#fff}
 .card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:24px 20px;text-align:center;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,0.4)}
-.card img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);box-shadow:0 0 0 8px rgba(139,92,246,0.12),0 15px 35px rgba(0,0,0,0.5);animation:puter 12s linear infinite;animation-play-state:paused}
+.card img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);box-shadow:0 0 0 8px rgba(139,92,246,0.12),0 15px 35px rgba(0,0,0,0.5);animation:puter 14s linear infinite;animation-play-state:paused}
 .card.playing img{animation-play-state:running}
 @keyframes puter{to{transform:rotate(360deg)}}
 #judul{font-size:21px;margin-top:18px;font-weight:600}
 .artist{color:#a78bfa;font-size:12px;margin-top:4px;font-family:sans-serif;letter-spacing:1px}
 audio{width:100%;margin-top:18px;opacity:0.9}
-.lirik-box{margin-top:16px;width:100%;max-width:360px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:20px}
+.note{margin-top:16px;width:100%;max-width:360px;background:rgba(139,92,246,0.12);border:1px solid rgba(167,139,250,0.25);border-radius:20px;padding:14px 16px;text-align:center;font-family:sans-serif;font-size:13px;line-height:1.6;color:#ddd6fe}
+.note b{color:#fff}
+.lirik-box{margin-top:14px;width:100%;max-width:360px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:22px}
 .lirik-box h3{margin:0 0 14px;color:#c4b5fd;font-size:12px;letter-spacing:3px;text-align:center;font-family:sans-serif;font-weight:600}
-.lirik-line{font-size:15px;line-height:2.4;color:#6b6484;transition:0.4s;text-align:center;padding:2px 8px;border-radius:8px}
-.lirik-line.active{color:#fff;font-size:16px;background:rgba(139,92,246,0.22)}
-.lirik-line.done{color:#b8b0d0}
+.lirik-line{font-size:15px;line-height:2.4;color:#b8b0d0;text-align:center}
+.lirik-line.reff{color:#fff;font-weight:600}
+.divider{text-align:center;color:#5b5470;margin:10px 0;font-size:12px;letter-spacing:3px}
 .footer{text-align:center;color:#5b5470;font-size:11px;margin-top:24px;font-family:sans-serif;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><span>✦ Musik Mistu ✦</span><h1>Hati-Hati di Jalan</h1><p>Tulus — Album Manusia</p></div>
+<div class="top"><span>✦ Musik Mistu ✦</span><h1>Hati-Hati di Jalan</h1><p>Tulus — Album Manusia</p>
+<div class="fav">♥ <b>Lagu Favorit mistu</b> &nbsp;•&nbsp; Yang paling sering aku putar</div>
+</div>
 
 <div class="card" id="card">
 <img src="https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg">
@@ -38,9 +44,42 @@ audio{width:100%;margin-top:18px;opacity:0.9}
 <audio id="audio" controls src="https://raw.githubusercontent.com/mistu123-bib/Musik-mistu/main/tiktokio.com1797674096_CxsuDJkuCUQY2pvdRYTE.mp3"></audio>
 </div>
 
+<div class="note">♥ <b>Kenapa aku suka lagu ini?</b><br>Karena liriknya ngena banget.<br>Tentang pertemuan, perpisahan,<br>dan doa yang paling tulus:<br><b>"Hati-hati di jalan..."</b></div>
+
 <div class="lirik-box">
 <h3>LIRIK</h3>
-<div id="lirik"></div>
+<div class="lirik-line">Perjalanan membawamu</div>
+<div class="lirik-line">Bertemu denganku</div>
+<div class="lirik-line">Ku bertemu kamu</div>
+<div class="lirik-line">Sepertimu yang kucari</div>
+<div class="lirik-line">Konon aku juga</div>
+<div class="lirik-line">Seperti yang kau cari</div>
+<div class="lirik-line">Kukira kita asam dan garam</div>
+<div class="lirik-line">Dan kita bertemu di belanga</div>
+<div class="lirik-line">Kisah yang ternyata tak seindah itu</div>
+<div class="divider">— • —</div>
+<div class="lirik-line">Kukira kita akan bersama</div>
+<div class="lirik-line">Begitu banyak yang sama</div>
+<div class="lirik-line">Latarmu dan latarku</div>
+<div class="lirik-line">Kukira takkan ada kendala</div>
+<div class="lirik-line">Kukira ini kan mudah</div>
+<div class="lirik-line">Kau aku jadi kita</div>
+<div class="divider">— • —</div>
+<div class="lirik-line">Kasih sayangmu membekas</div>
+<div class="lirik-line">Redam kini sudah pijar istimewa</div>
+<div class="lirik-line">Entah apa maksud dunia</div>
+<div class="lirik-line">Tentang ujung cerita</div>
+<div class="lirik-line">Kita tak bersama</div>
+<div class="lirik-line">Semoga rindu ini menghilang</div>
+<div class="lirik-line">Konon katanya waktu sembuhkan</div>
+<div class="lirik-line">Akan adakah lagi yang sepertimu?</div>
+<div class="divider">— • —</div>
+<div class="lirik-line">Kau melanjutkan perjalananmu</div>
+<div class="lirik-line">Ku melanjutkan perjalananku</div>
+<div class="divider">— • —</div>
+<div class="lirik-line reff">Hati-hati di jalan</div>
+<div class="lirik-line reff">Kamu harus hati-hati di jalan</div>
+<div class="lirik-line reff">Hati-hati di jalan...</div>
 </div>
 
 <div class="footer">Made with love by Mistu • Pontianak</div>
@@ -48,65 +87,8 @@ audio{width:100%;margin-top:18px;opacity:0.9}
 <script>
 const audio=document.getElementById('audio');
 const card=document.getElementById('card');
-const lirikEl=document.getElementById('lirik');
-// PATOKAN FINAL DARI KAMU: DETIK 13 = LAGU MULAI
-const lirik=[
-{t:13,txt:"Perjalanan membawamu"},
-{t:17,txt:"Bertemu denganku"},
-{t:20,txt:"Ku bertemu kamu"},
-{t:24,txt:"Sepertimu yang kucari"},
-{t:28,txt:"Konon aku juga"},
-{t:32,txt:"Seperti yang kau cari"},
-{t:36,txt:"Kukira kita asam dan garam"},
-{t:40,txt:"Dan kita bertemu di belanga"},
-{t:44,txt:"Kisah yang ternyata tak seindah itu"},
-{t:49,txt:"Kukira kita akan bersama"},
-{t:53,txt:"Begitu banyak yang sama"},
-{t:57,txt:"Latarmu dan latarku"},
-{t:61,txt:"Kukira takkan ada kendala"},
-{t:65,txt:"Kukira ini kan mudah"},
-{t:69,txt:"Kau aku jadi kita"},
-{t:74,txt:"Kasih sayangmu membekas"},
-{t:78,txt:"Redam kini sudah pijar istimewa"},
-{t:83,txt:"Entah apa maksud dunia"},
-{t:87,txt:"Tentang ujung cerita"},
-{t:91,txt:"Kita tak bersama"},
-{t:96,txt:"Semoga rindu ini menghilang"},
-{t:100,txt:"Konon katanya waktu sembuhkan"},
-{t:105,txt:"Akan adakah lagi yang sepertimu?"},
-{t:111,txt:"Kukira kita akan bersama"},
-{t:115,txt:"Begitu banyak yang sama"},
-{t:119,txt:"Latarmu dan latarku"},
-{t:123,txt:"Kukira takkan ada kendala"},
-{t:127,txt:"Kukira ini kan mudah"},
-{t:131,txt:"Kau aku jadi kita"},
-{t:137,txt:"Kau melanjutkan perjalananmu"},
-{t:141,txt:"Ku melanjutkan perjalananku"},
-{t:147,txt:"Kukira kita akan bersama"},
-{t:151,txt:"Begitu banyak yang sama"},
-{t:155,txt:"Latarmu dan latarku"},
-{t:159,txt:"Kukira takkan ada kendala"},
-{t:163,txt:"Kukira ini kan mudah"},
-{t:167,txt:"Kau aku jadi kita"},
-{t:174,txt:"Hati-hati di jalan"},
-{t:180,txt:"Kamu harus hati-hati di jalan"},
-{t:187,txt:"Hati-hati di jalan..."},
-];
-lirikEl.innerHTML=lirik.map(l=>`<div class="lirik-line">${l.txt}</div>`).join('');
 audio.onplay=()=>card.classList.add('playing');
 audio.onpause=()=>card.classList.remove('playing');
-let last=-1;
-audio.ontimeupdate=()=>{
-  let cur=audio.currentTime, aktif=-1;
-  lirik.forEach((l,i)=>{ if(cur>=l.t) aktif=i; });
-  if(aktif!==last){
-    last=aktif;
-    document.querySelectorAll('.lirik-line').forEach((el,i)=>{
-      el.classList.toggle('active', i===aktif);
-      el.classList.toggle('done', i<aktif);
-    });
-  }
-};
 </script>
 </body>
 </html>
