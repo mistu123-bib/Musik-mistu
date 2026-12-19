@@ -43,7 +43,7 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 </div>
 
 <div class="lirik-box">
-<h3>🎤 LIRIK - UDAH DIBENERIN PAKE PATOKAN 0:33</h3>
+<h3>🎤 LIRIK</h3>
 <div id="lirik"></div>
 </div>
 
@@ -53,50 +53,49 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 const audio=document.getElementById('audio');
 const card=document.getElementById('card');
 const lirikEl=document.getElementById('lirik');
-// DIBENERIN PAKE PATOKAN SCREENSHOT KAMU:
-// Di 0:33 lagu udah sampe baris ke-6, jadi intro-nya pendek, bukan 28 detik!
-// Lirik pertama mulai di 0:09, tiap baris 3-4 detik (cepet, sesuai Tulus nyanyi)
+// PATOKAN DARI KAMU: DETIK 12 = LAGU MULAI
+// Jadi lirik pertama pas di 12, sisanya ngikutin 3-4 detik per baris
 const lirik=[
-{t:9,txt:"Perjalanan membawamu"},
-{t:13,txt:"Bertemu denganku"},
-{t:16,txt:"Ku bertemu kamu"},
-{t:20,txt:"Sepertimu yang kucari"},
-{t:24,txt:"Konon aku juga"},
-{t:28,txt:"Seperti yang kau cari"},
-{t:32,txt:"Kukira kita asam dan garam"},
-{t:36,txt:"Dan kita bertemu di belanga"},
-{t:40,txt:"Kisah yang ternyata tak seindah itu"},
-{t:45,txt:"Kukira kita akan bersama"},
-{t:49,txt:"Begitu banyak yang sama"},
-{t:53,txt:"Latarmu dan latarku"},
-{t:57,txt:"Kukira takkan ada kendala"},
-{t:61,txt:"Kukira ini kan mudah"},
-{t:65,txt:"Kau aku jadi kita"},
-{t:70,txt:"Kasih sayangmu membekas"},
-{t:74,txt:"Redam kini sudah pijar istimewa"},
-{t:79,txt:"Entah apa maksud dunia"},
-{t:83,txt:"Tentang ujung cerita"},
-{t:87,txt:"Kita tak bersama"},
-{t:92,txt:"Semoga rindu ini menghilang"},
-{t:96,txt:"Konon katanya waktu sembuhkan"},
-{t:101,txt:"Akan adakah lagi yang sepertimu?"},
-{t:107,txt:"Kukira kita akan bersama"},
-{t:111,txt:"Begitu banyak yang sama"},
-{t:115,txt:"Latarmu dan latarku"},
-{t:119,txt:"Kukira takkan ada kendala"},
-{t:123,txt:"Kukira ini kan mudah"},
-{t:127,txt:"Kau aku jadi kita"},
-{t:133,txt:"Kau melanjutkan perjalananmu"},
-{t:137,txt:"Ku melanjutkan perjalananku"},
-{t:143,txt:"Kukira kita akan bersama"},
-{t:147,txt:"Begitu banyak yang sama"},
-{t:151,txt:"Latarmu dan latarku"},
-{t:155,txt:"Kukira takkan ada kendala"},
-{t:159,txt:"Kukira ini kan mudah"},
-{t:163,txt:"Kau aku jadi kita"},
-{t:170,txt:"Hati-hati di jalan"},
-{t:176,txt:"Kamu harus hati-hati di jalan 💜"},
-{t:183,txt:"Hati-hati di jalan..."},
+{t:12,txt:"Perjalanan membawamu"},
+{t:16,txt:"Bertemu denganku"},
+{t:19,txt:"Ku bertemu kamu"},
+{t:23,txt:"Sepertimu yang kucari"},
+{t:27,txt:"Konon aku juga"},
+{t:31,txt:"Seperti yang kau cari"},
+{t:35,txt:"Kukira kita asam dan garam"},
+{t:39,txt:"Dan kita bertemu di belanga"},
+{t:43,txt:"Kisah yang ternyata tak seindah itu"},
+{t:48,txt:"Kukira kita akan bersama"},
+{t:52,txt:"Begitu banyak yang sama"},
+{t:56,txt:"Latarmu dan latarku"},
+{t:60,txt:"Kukira takkan ada kendala"},
+{t:64,txt:"Kukira ini kan mudah"},
+{t:68,txt:"Kau aku jadi kita"},
+{t:73,txt:"Kasih sayangmu membekas"},
+{t:77,txt:"Redam kini sudah pijar istimewa"},
+{t:82,txt:"Entah apa maksud dunia"},
+{t:86,txt:"Tentang ujung cerita"},
+{t:90,txt:"Kita tak bersama"},
+{t:95,txt:"Semoga rindu ini menghilang"},
+{t:99,txt:"Konon katanya waktu sembuhkan"},
+{t:104,txt:"Akan adakah lagi yang sepertimu?"},
+{t:110,txt:"Kukira kita akan bersama"},
+{t:114,txt:"Begitu banyak yang sama"},
+{t:118,txt:"Latarmu dan latarku"},
+{t:122,txt:"Kukira takkan ada kendala"},
+{t:126,txt:"Kukira ini kan mudah"},
+{t:130,txt:"Kau aku jadi kita"},
+{t:136,txt:"Kau melanjutkan perjalananmu"},
+{t:140,txt:"Ku melanjutkan perjalananku"},
+{t:146,txt:"Kukira kita akan bersama"},
+{t:150,txt:"Begitu banyak yang sama"},
+{t:154,txt:"Latarmu dan latarku"},
+{t:158,txt:"Kukira takkan ada kendala"},
+{t:162,txt:"Kukira ini kan mudah"},
+{t:166,txt:"Kau aku jadi kita"},
+{t:173,txt:"Hati-hati di jalan"},
+{t:179,txt:"Kamu harus hati-hati di jalan 💜"},
+{t:186,txt:"Hati-hati di jalan..."},
 ];
 lirikEl.innerHTML=lirik.map(l=>`<div class="lirik-line">${l.txt}</div>`).join('');
 audio.onplay=()=>card.classList.add('playing');
