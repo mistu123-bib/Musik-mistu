@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -7,7 +6,7 @@
 <title>MUSIK MISTU ✨</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;min-height:100vh;padding:20px 15px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;min-height:100vh;padding:20px 15px 40px;display:flex;flex-direction:column;align-items:center}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#a855f7 0%,transparent 45%),radial-gradient(circle at 80% 80%,#ec4899 0%,transparent 45%),#080008;animation:gerak 6s infinite alternate}
 @keyframes gerak{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(40deg)}}
 .top{text-align:center}
@@ -20,16 +19,21 @@ body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;m
 .card.playing img{animation-play-state:running}
 @keyframes puter{to{transform:rotate(360deg)}}
 #judul{font-size:22px;font-weight:900;margin-top:18px}
-.artist{color:#e9d5ff;font-size:13px;margin-top:3px}
+.artist{color:#e9d5ff;font-size:13px}
 audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 .badge{display:inline-block;background:#22c55e;color:#000;font-weight:bold;font-size:11px;padding:6px 14px;border-radius:20px;margin-top:12px}
-.lirik{margin-top:20px;background:rgba(255,255,255,0.08);padding:15px;border-radius:18px;font-size:13px;line-height:1.8;color:#ddd;text-align:center}
+.lirik-box{margin-top:15px;width:100%;max-width:360px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:18px;text-align:center}
+.lirik-box h3{margin:0 0 12px;color:#facc15;font-size:15px}
+.lirik-line{font-size:14px;line-height:2;color:#bbb;transition:0.3s}
+.lirik-line.active{color:white;font-weight:900;font-size:16px;text-shadow:0 0 15px #a855f7;transform:scale(1.05)}
+.bar{height:4px;background:rgba(255,255,255,0.15);border-radius:10px;margin-top:12px;overflow:hidden}
+#progress{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#ec4899)}
 .footer{text-align:center;color:#888;font-size:11px;margin-top:25px}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div class="logo">🎧</div><h1>MUSIK MISTU</h1><p>✨ Khusus Lagu Tulus • By Mistu ✨</p></div>
+<div class="top"><div class="logo">🎧</div><h1>MUSIK MISTU</h1><p>✨ Hati-Hati di Jalan • Tulus ✨</p></div>
 
 <div class="card" id="card">
 <img src="https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg">
@@ -39,14 +43,11 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 <div><span class="badge">● LAGU FAVORIT MISTU</span></div>
 </div>
 
-<div class="card lirik" style="margin-top:15px;max-width:360px">
-<b style="color:white">🎤 Lirik Singkat</b><br><br>
-Perjalanan membawamu<br>
-Bertemu denganku<br>
-Ku bertemu kamu<br><br>
-Sepertimu yang kucari<br>
-Konon aku juga<br>
-Seperti yang kau cari
+<div class="lirik-box">
+<h3>🎤 LIRIK - HATI-HATI DI JALAN</h3>
+<div id="lirik"></div>
+<div class="bar"><div id="progress"></div></div>
+<div style="font-size:11px;color:#888;margin-top:8px">Liriknya nyala ngikutin lagu 💜</div>
 </div>
 
 <div class="footer">Made with 💜 by Mistu • Pontianak</div>
@@ -54,8 +55,39 @@ Seperti yang kau cari
 <script>
 const audio=document.getElementById('audio');
 const card=document.getElementById('card');
+const lirikEl=document.getElementById('lirik');
+const progress=document.getElementById('progress');
+const lirik=[
+{t:0,txt:"Perjalanan membawamu"},
+{t:3,txt:"Bertemu denganku"},
+{t:6,txt:"Ku bertemu kamu"},
+{t:10,txt:"Sepertimu yang kucari"},
+{t:14,txt:"Konon aku juga"},
+{t:17,txt:"Seperti yang kau cari"},
+{t:22,txt:"Kukira kita akan bersama"},
+{t:27,txt:"Begitu banyak yang sama"},
+{t:32,txt:"Latarmu dan latarku"},
+{t:37,txt:"Kukira takkan ada kendala"},
+{t:42,txt:"Kukira ini kan mudah"},
+{t:47,txt:"Kau melanjutkan perjalananmu"},
+{t:52,txt:"Ku melanjutkan perjalananku"},
+{t:58,txt:"Hati-hati di jalan... 💜"},
+];
+function renderLirik(){
+  lirikEl.innerHTML=lirik.map((l,i)=>`<div class="lirik-line" id="line${i}">${l.txt}</div>`).join('');
+}
+renderLirik();
 audio.onplay=()=>card.classList.add('playing');
 audio.onpause=()=>card.classList.remove('playing');
+audio.ontimeupdate=()=>{
+  let cur=audio.currentTime;
+  if(audio.duration) progress.style.width=(cur/audio.duration*100)+"%";
+  let aktif=0;
+  lirik.forEach((l,i)=>{ if(cur>=l.t) aktif=i; });
+  document.querySelectorAll('.lirik-line').forEach((el,i)=>{
+    el.classList.toggle('active', i===aktif);
+  });
+};
 </script>
 </body>
 </html>
