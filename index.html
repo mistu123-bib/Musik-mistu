@@ -23,18 +23,10 @@ body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;m
 audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 .badge{display:inline-block;background:#22c55e;color:#000;font-weight:bold;font-size:11px;padding:6px 14px;border-radius:20px;margin-top:12px}
 .lirik-box{margin-top:15px;width:100%;max-width:360px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:18px;text-align:center}
-.lirik-box h3{margin:0 0 5px;color:#facc15;font-size:15px}
-.lirik-line{font-size:14px;line-height:2.2;color:#888;transition:0.4s;padding:4px 8px;border-radius:10px}
-.lirik-line.active{color:white;font-weight:900;font-size:17px;text-shadow:0 0 15px #a855f7;background:rgba(168,85,247,0.35);transform:scale(1.05)}
+.lirik-box h3{margin:0 0 12px;color:#facc15;font-size:15px}
+.lirik-line{font-size:15px;line-height:2.3;color:#888;transition:0.5s;padding:3px 8px;border-radius:10px}
+.lirik-line.active{color:white;font-weight:900;font-size:17px;text-shadow:0 0 15px #a855f7;background:rgba(168,85,247,0.35)}
 .lirik-line.done{color:#ccc}
-#waktu{font-size:12px;color:#facc15;font-weight:bold;margin-top:8px}
-.bar{height:6px;background:rgba(255,255,255,0.15);border-radius:10px;margin-top:10px;overflow:hidden}
-#progress{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#ec4899)}
-.sync-box{margin-top:15px;width:100%;max-width:360px;background:rgba(250,204,21,0.12);border:1px solid #facc15;border-radius:18px;padding:14px;text-align:center}
-.sync-box b{color:#facc15;font-size:13px}
-.sync-btn{background:#a855f7;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;margin:8px 4px 0;cursor:pointer}
-.sync-btn:active{transform:scale(0.95)}
-#offsetLabel{font-weight:900;color:white}
 .footer{text-align:center;color:#888;font-size:11px;margin-top:25px}
 </style>
 </head>
@@ -50,20 +42,9 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 <div><span class="badge">● LAGU FAVORIT MISTU</span></div>
 </div>
 
-<div class="sync-box">
-<b>⚙️ KALIBRASI LIRIK</b><br>
-<span style="font-size:11px;color:#ccc">Kalau lirik kecepetan / kelambatan, pencet ini sambil lagu jalan:</span><br>
-<button class="sync-btn" onclick="geser(-1)">⏪ Lirik Kecepetan -1 detik</button>
-<button class="sync-btn" onclick="geser(1)">Lirik Kelambatan +1 detik ⏩</button><br>
-<span style="font-size:12px">Geser sekarang: <span id="offsetLabel">0 detik (PAS)</span></span><br>
-<button class="sync-btn" style="background:#333" onclick="geser(0)">Reset ke 0</button>
-</div>
-
 <div class="lirik-box">
-<h3>🎤 LIRIK - NGIKUTIN LAGU ASLI</h3>
+<h3>🎤 LIRIK</h3>
 <div id="lirik"></div>
-<div id="waktu">🎵 Tekan Play, lirik akan nyala sendiri</div>
-<div class="bar"><div id="progress"></div></div>
 </div>
 
 <div class="footer">Made with 💜 by Mistu • Pontianak</div>
@@ -72,76 +53,60 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 const audio=document.getElementById('audio');
 const card=document.getElementById('card');
 const lirikEl=document.getElementById('lirik');
-const progress=document.getElementById('progress');
-const waktuEl=document.getElementById('waktu');
-const offsetLabel=document.getElementById('offsetLabel');
-let offset=0; // ini yang bisa digeser user
-function geser(v){
-  if(v===0) offset=0; else offset+=v;
-  offsetLabel.innerText=offset===0?"0 detik (PAS)":(offset>0?"+":"")+offset+" detik";
-  lastAktif=-999;
-}
-window.geser=geser;
-// TIMING DASAR SESUAI LAGU ASLI DI YOUTUBE / SPOTIFY
 const lirik=[
-{t:16,txt:"Perjalanan membawamu"},
-{t:22,txt:"Bertemu denganku"},
-{t:27,txt:"Ku bertemu kamu"},
-{t:32,txt:"Sepertimu yang kucari"},
-{t:37,txt:"Konon aku juga"},
-{t:42,txt:"Seperti yang kau cari"},
-{t:47,txt:"Kukira kita asam dan garam"},
-{t:52,txt:"Dan kita bertemu di belanga"},
-{t:57,txt:"Kisah yang ternyata tak seindah itu"},
-{t:63,txt:"Kukira kita akan bersama"},
-{t:68,txt:"Begitu banyak yang sama"},
-{t:73,txt:"Latarmu dan latarku"},
-{t:78,txt:"Kukira takkan ada kendala"},
-{t:83,txt:"Kukira ini kan mudah"},
-{t:88,txt:"Kau aku jadi kita"},
-{t:94,txt:"Kasih sayangmu membekas"},
-{t:99,txt:"Redam kini sudah pijar istimewa"},
-{t:105,txt:"Entah apa maksud dunia"},
-{t:110,txt:"Tentang ujung cerita"},
-{t:115,txt:"Kita tak bersama"},
-{t:121,txt:"Semoga rindu ini menghilang"},
-{t:127,txt:"Konon katanya waktu sembuhkan"},
-{t:133,txt:"Akan adakah lagi yang sepertimu?"},
-{t:140,txt:"Kukira kita akan bersama"},
-{t:145,txt:"Begitu banyak yang sama"},
-{t:150,txt:"Latarmu dan latarku"},
-{t:155,txt:"Kukira takkan ada kendala"},
-{t:160,txt:"Kukira ini kan mudah"},
-{t:165,txt:"Kau aku jadi kita"},
-{t:172,txt:"Kau melanjutkan perjalananmu"},
-{t:178,txt:"Ku melanjutkan perjalananku"},
-{t:185,txt:"Kukira kita akan bersama"},
-{t:190,txt:"Begitu banyak yang sama"},
-{t:195,txt:"Latarmu dan latarku"},
-{t:200,txt:"Kukira takkan ada kendala"},
-{t:205,txt:"Kukira ini kan mudah"},
-{t:210,txt:"Kau aku jadi kita"},
-{t:218,txt:"Hati-hati di jalan"},
-{t:225,txt:"Kamu harus hati-hati di jalan 💜"},
-{t:233,txt:"Hati-hati di jalan..."},
+{t:14,txt:"Perjalanan membawamu"},
+{t:19,txt:"Bertemu denganku"},
+{t:23,txt:"Ku bertemu kamu"},
+{t:28,txt:"Sepertimu yang kucari"},
+{t:33,txt:"Konon aku juga"},
+{t:37,txt:"Seperti yang kau cari"},
+{t:42,txt:"Kukira kita asam dan garam"},
+{t:47,txt:"Dan kita bertemu di belanga"},
+{t:52,txt:"Kisah yang ternyata tak seindah itu"},
+{t:58,txt:"Kukira kita akan bersama"},
+{t:63,txt:"Begitu banyak yang sama"},
+{t:68,txt:"Latarmu dan latarku"},
+{t:73,txt:"Kukira takkan ada kendala"},
+{t:78,txt:"Kukira ini kan mudah"},
+{t:83,txt:"Kau aku jadi kita"},
+{t:89,txt:"Kasih sayangmu membekas"},
+{t:94,txt:"Redam kini sudah pijar istimewa"},
+{t:100,txt:"Entah apa maksud dunia"},
+{t:105,txt:"Tentang ujung cerita"},
+{t:110,txt:"Kita tak bersama"},
+{t:116,txt:"Semoga rindu ini menghilang"},
+{t:121,txt:"Konon katanya waktu sembuhkan"},
+{t:127,txt:"Akan adakah lagi yang sepertimu?"},
+{t:134,txt:"Kukira kita akan bersama"},
+{t:139,txt:"Begitu banyak yang sama"},
+{t:144,txt:"Latarmu dan latarku"},
+{t:149,txt:"Kukira takkan ada kendala"},
+{t:154,txt:"Kukira ini kan mudah"},
+{t:159,txt:"Kau aku jadi kita"},
+{t:166,txt:"Kau melanjutkan perjalananmu"},
+{t:171,txt:"Ku melanjutkan perjalananku"},
+{t:178,txt:"Kukira kita akan bersama"},
+{t:183,txt:"Begitu banyak yang sama"},
+{t:188,txt:"Latarmu dan latarku"},
+{t:193,txt:"Kukira takkan ada kendala"},
+{t:198,txt:"Kukira ini kan mudah"},
+{t:203,txt:"Kau aku jadi kita"},
+{t:211,txt:"Hati-hati di jalan"},
+{t:218,txt:"Kamu harus hati-hati di jalan 💜"},
+{t:226,txt:"Hati-hati di jalan..."},
 ];
-lirikEl.innerHTML=lirik.map((l,i)=>`<div class="lirik-line" id="line${i}">${l.txt}</div>`).join('');
+lirikEl.innerHTML=lirik.map(l=>`<div class="lirik-line">${l.txt}</div>`).join('');
 audio.onplay=()=>card.classList.add('playing');
 audio.onpause=()=>card.classList.remove('playing');
-let lastAktif=-1;
+let last=-1;
 audio.ontimeupdate=()=>{
-  let cur=audio.currentTime + offset;
-  if(audio.duration) progress.style.width=(audio.currentTime/audio.duration*100)+"%";
-  let m=Math.floor(audio.currentTime/60), s=Math.floor(audio.currentTime%60);
-  waktuEl.innerText="⏱ "+m+":"+(s<10?"0":"")+s+" • Geser: "+offset+" detik";
-  let aktif=-1;
+  let cur=audio.currentTime, aktif=-1;
   lirik.forEach((l,i)=>{ if(cur>=l.t) aktif=i; });
-  if(aktif!==lastAktif){
-    lastAktif=aktif;
+  if(aktif!==last){
+    last=aktif;
     document.querySelectorAll('.lirik-line').forEach((el,i)=>{
       el.classList.toggle('active', i===aktif);
       el.classList.toggle('done', i<aktif);
-      if(i===aktif) el.scrollIntoView({behavior:'smooth',block:'center'});
     });
   }
 };
