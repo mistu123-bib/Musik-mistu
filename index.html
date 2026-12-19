@@ -1,59 +1,61 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUSIK MISTU</title>
+<title>MUSIK MISTU ✨</title>
 <style>
-body{background:#0a0a0a;color:white;font-family:sans-serif;margin:0;padding:15px}
-.header{text-align:center}
-.header h1{color:#a855f7;font-size:28px;margin:5px}
-.player-box{background:#1a1a1a;padding:15px;border-radius:15px;text-align:center;margin-bottom:12px}
-.player-box img{width:110px;height:110px;border-radius:12px;object-fit:cover}
-#judul{font-weight:bold;margin-top:8px}
-audio{width:100%;margin-top:10px}
-.lagu{display:flex;align-items:center;background:#1a1a1a;padding:10px;border-radius:12px;margin-bottom:8px}
-.lagu.active{background:#a855f7}
-.lagu img{width:55px;height:55px;border-radius:8px;object-fit:cover;margin-right:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;min-height:100vh;padding:20px 15px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#a855f7 0%,transparent 45%),radial-gradient(circle at 80% 80%,#ec4899 0%,transparent 45%),#080008;animation:gerak 6s infinite alternate}
+@keyframes gerak{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(40deg)}}
+.top{text-align:center}
+.logo{font-size:60px;animation:loncat 1.5s infinite}
+@keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.top h1{font-size:34px;margin:0;background:linear-gradient(90deg,#a855f7,#ec4899,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
+.top p{color:#ccc;font-size:13px;margin:5px 0 20px}
+.card{background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.25);border-radius:30px;padding:25px 20px;text-align:center;box-shadow:0 10px 40px rgba(168,85,247,0.5);width:100%;max-width:360px}
+.card img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #a855f7;box-shadow:0 0 35px #a855f7;animation:puter 8s linear infinite;animation-play-state:paused}
+.card.playing img{animation-play-state:running}
+@keyframes puter{to{transform:rotate(360deg)}}
+#judul{font-size:22px;font-weight:900;margin-top:18px}
+.artist{color:#e9d5ff;font-size:13px;margin-top:3px}
+audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
+.badge{display:inline-block;background:#22c55e;color:#000;font-weight:bold;font-size:11px;padding:6px 14px;border-radius:20px;margin-top:12px}
+.lirik{margin-top:20px;background:rgba(255,255,255,0.08);padding:15px;border-radius:18px;font-size:13px;line-height:1.8;color:#ddd;text-align:center}
+.footer{text-align:center;color:#888;font-size:11px;margin-top:25px}
 </style>
 </head>
 <body>
-<div class="header"><div style="font-size:40px">♪</div><h1>MUSIK MISTU</h1><p>Khusus Lagu Tulus • By Mistu • 2 Lagu</p></div>
+<div class="bg"></div>
+<div class="top"><div class="logo">🎧</div><h1>MUSIK MISTU</h1><p>✨ Khusus Lagu Tulus • By Mistu ✨</p></div>
 
-<div class="player-box">
-<img id="bigImg" src="https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg">
+<div class="card" id="card">
+<img src="https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg">
 <div id="judul">Hati-Hati di Jalan</div>
-<div style="color:#aaa;font-size:13px">Tulus</div>
+<div class="artist">Tulus • Album Manusia</div>
 <audio id="audio" controls src="https://raw.githubusercontent.com/mistu123-bib/Musik-mistu/main/tiktokio.com1797674096_CxsuDJkuCUQY2pvdRYTE.mp3"></audio>
-<div style="font-size:11px;color:#00ff88;margin-top:5px">2 Lagu • Semua Bunyi!</div>
+<div><span class="badge">● LAGU FAVORIT MISTU</span></div>
 </div>
 
-<div id="list"></div>
+<div class="card lirik" style="margin-top:15px;max-width:360px">
+<b style="color:white">🎤 Lirik Singkat</b><br><br>
+Perjalanan membawamu<br>
+Bertemu denganku<br>
+Ku bertemu kamu<br><br>
+Sepertimu yang kucari<br>
+Konon aku juga<br>
+Seperti yang kau cari
+</div>
+
+<div class="footer">Made with 💜 by Mistu • Pontianak</div>
 
 <script>
-const songs=[
-{name:"Hati-Hati di Jalan",id:"_N6vSc_mT6I",mp3:"https://raw.githubusercontent.com/mistu123-bib/Musik-mistu/main/tiktokio.com1797674096_CxsuDJkuCUQY2pvdRYTE.mp3"},
-{name:"Jatuh Suka",id:"fLr7D2X0c0Y",mp3:"https://raw.githubusercontent.com/mistu123-bib/Musik-mistu/main/tiktokio.com1797677668_XcqlxRu9fQ3wizc8GPnJ.mp3"},
-];
 const audio=document.getElementById('audio');
-const listEl=document.getElementById('list');
-function render(){
-  listEl.innerHTML="";
-  songs.forEach((s,i)=>{
-    let d=document.createElement('div');
-    d.className='lagu';
-    d.innerHTML=`<img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg"><div><b>${i+1}. ${s.name}</b><br><span style="font-size:11px;color:#ccc">Tulus • Tap untuk Putar</span></div>`;
-    d.onclick=()=>{
-      document.getElementById('judul').innerText=s.name;
-      document.getElementById('bigImg').src=`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`;
-      audio.src=s.mp3; audio.play();
-      document.querySelectorAll('.lagu').forEach(x=>x.classList.remove('active'));
-      d.classList.add('active');
-    };
-    listEl.appendChild(d);
-  });
-}
-render();
+const card=document.getElementById('card');
+audio.onplay=()=>card.classList.add('playing');
+audio.onpause=()=>card.classList.remove('playing');
 </script>
 </body>
 </html>
