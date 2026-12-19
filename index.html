@@ -23,10 +23,11 @@ body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;m
 audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 .badge{display:inline-block;background:#22c55e;color:#000;font-weight:bold;font-size:11px;padding:6px 14px;border-radius:20px;margin-top:12px}
 .lirik-box{margin-top:15px;width:100%;max-width:360px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:18px;text-align:center}
-.lirik-box h3{margin:0 0 12px;color:#facc15;font-size:15px}
-.lirik-line{font-size:14px;line-height:2;color:#bbb;transition:0.3s}
-.lirik-line.active{color:white;font-weight:900;font-size:16px;text-shadow:0 0 15px #a855f7;transform:scale(1.05)}
-.bar{height:4px;background:rgba(255,255,255,0.15);border-radius:10px;margin-top:12px;overflow:hidden}
+.lirik-box h3{margin:0 0 5px;color:#facc15;font-size:15px}
+.lirik-line{font-size:14px;line-height:2.1;color:#999;transition:0.3s;cursor:pointer;padding:2px}
+.lirik-line.active{color:white;font-weight:900;font-size:17px;text-shadow:0 0 15px #a855f7;transform:scale(1.05);background:rgba(168,85,247,0.25);border-radius:10px}
+#waktu{font-size:12px;color:#facc15;font-weight:bold;margin-top:8px}
+.bar{height:6px;background:rgba(255,255,255,0.15);border-radius:10px;margin-top:10px;overflow:hidden}
 #progress{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#ec4899)}
 .footer{text-align:center;color:#888;font-size:11px;margin-top:25px}
 </style>
@@ -45,9 +46,10 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 
 <div class="lirik-box">
 <h3>🎤 LIRIK - HATI-HATI DI JALAN</h3>
+<div style="font-size:11px;color:#888">Tap lirik buat loncat ke bagian itu 👇</div>
 <div id="lirik"></div>
+<div id="waktu">0:00</div>
 <div class="bar"><div id="progress"></div></div>
-<div style="font-size:11px;color:#888;margin-top:8px">Liriknya nyala ngikutin lagu 💜</div>
 </div>
 
 <div class="footer">Made with 💜 by Mistu • Pontianak</div>
@@ -57,35 +59,43 @@ const audio=document.getElementById('audio');
 const card=document.getElementById('card');
 const lirikEl=document.getElementById('lirik');
 const progress=document.getElementById('progress');
+const waktuEl=document.getElementById('waktu');
+// Timing udah dibenerin, intro musik dulu 12 detik
 const lirik=[
-{t:0,txt:"Perjalanan membawamu"},
-{t:3,txt:"Bertemu denganku"},
-{t:6,txt:"Ku bertemu kamu"},
-{t:10,txt:"Sepertimu yang kucari"},
-{t:14,txt:"Konon aku juga"},
-{t:17,txt:"Seperti yang kau cari"},
-{t:22,txt:"Kukira kita akan bersama"},
-{t:27,txt:"Begitu banyak yang sama"},
-{t:32,txt:"Latarmu dan latarku"},
-{t:37,txt:"Kukira takkan ada kendala"},
-{t:42,txt:"Kukira ini kan mudah"},
-{t:47,txt:"Kau melanjutkan perjalananmu"},
-{t:52,txt:"Ku melanjutkan perjalananku"},
-{t:58,txt:"Hati-hati di jalan... 💜"},
+{t:12,txt:"Perjalanan membawamu"},
+{t:17,txt:"Bertemu denganku"},
+{t:21,txt:"Ku bertemu kamu"},
+{t:26,txt:"Sepertimu yang kucari"},
+{t:31,txt:"Konon aku juga"},
+{t:35,txt:"Seperti yang kau cari"},
+{t:41,txt:"Kukira kita akan bersama"},
+{t:48,txt:"Begitu banyak yang sama"},
+{t:54,txt:"Latarmu dan latarku"},
+{t:60,txt:"Kukira takkan ada kendala"},
+{t:66,txt:"Kukira ini kan mudah"},
+{t:73,txt:"Kau melanjutkan perjalananmu"},
+{t:80,txt:"Ku melanjutkan perjalananku"},
+{t:88,txt:"Hati-hati di jalan... 💜"},
+{t:95,txt:"Kamu harus hati-hati di jalan"},
+{t:102,txt:"Meski kita tak lagi bersama"},
 ];
-function renderLirik(){
-  lirikEl.innerHTML=lirik.map((l,i)=>`<div class="lirik-line" id="line${i}">${l.txt}</div>`).join('');
-}
-renderLirik();
+lirikEl.innerHTML=lirik.map((l,i)=>`<div class="lirik-line" id="line${i}">${l.txt}</div>`).join('');
+document.querySelectorAll('.lirik-line').forEach((el,i)=>{
+  el.onclick=()=>{ audio.currentTime=lirik[i].t; audio.play(); };
+});
 audio.onplay=()=>card.classList.add('playing');
 audio.onpause=()=>card.classList.remove('playing');
 audio.ontimeupdate=()=>{
   let cur=audio.currentTime;
+  let m=Math.floor(cur/60), s=Math.floor(cur%60);
+  waktuEl.innerText=m+":"+(s<10?"0":"")+s+" / "+lirik.length+" baris";
   if(audio.duration) progress.style.width=(cur/audio.duration*100)+"%";
   let aktif=0;
   lirik.forEach((l,i)=>{ if(cur>=l.t) aktif=i; });
   document.querySelectorAll('.lirik-line').forEach((el,i)=>{
-    el.classList.toggle('active', i===aktif);
+    let on=i===aktif && !audio.paused;
+    el.classList.toggle('active', on);
+    if(on) el.scrollIntoView({behavior:'smooth',block:'center'});
   });
 };
 </script>
