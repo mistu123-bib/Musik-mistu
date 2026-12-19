@@ -1,0 +1,29 @@
+{
+  "name": "MUSIK MISTU",
+  "short_name": "MISTU",
+  "description": "Lagu Favoritku - Hati-Hati di Jalan by Tulus",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0e0a1a",
+  "theme_color": "#0e0a1a",
+  "icons": [
+    {
+      "src": "https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg",
+      "sizes": "480x360",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
