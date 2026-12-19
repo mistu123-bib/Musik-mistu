@@ -3,99 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUSIK MISTU ✨</title>
+<title>MUSIK MISTU</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',sans-serif;color:white;background:#080008;min-height:100vh;padding:20px 15px 40px;display:flex;flex-direction:column;align-items:center}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#a855f7 0%,transparent 45%),radial-gradient(circle at 80% 80%,#ec4899 0%,transparent 45%),#080008;animation:gerak 6s infinite alternate}
-@keyframes gerak{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(40deg)}}
-.top{text-align:center}
-.logo{font-size:60px;animation:loncat 1.5s infinite}
-@keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.top h1{font-size:34px;margin:0;background:linear-gradient(90deg,#a855f7,#ec4899,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
-.top p{color:#ccc;font-size:13px;margin:5px 0 20px}
-.card{background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.25);border-radius:30px;padding:25px 20px;text-align:center;box-shadow:0 10px 40px rgba(168,85,247,0.5);width:100%;max-width:360px}
-.card img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #a855f7;box-shadow:0 0 35px #a855f7;animation:puter 8s linear infinite;animation-play-state:paused}
+body{margin:0;font-family:Georgia,serif;color:#f5f3ff;background:#0e0a1a;min-height:100vh;padding:28px 16px 40px;display:flex;flex-direction:column;align-items:center}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 50% 0%,rgba(139,92,246,0.28),transparent 70%),#0e0a1a}
+.top{text-align:center;margin-bottom:22px}
+.top span{font-size:11px;letter-spacing:4px;color:#a78bfa;text-transform:uppercase}
+.top h1{font-size:30px;margin:8px 0 4px;font-weight:400;letter-spacing:1px}
+.top p{color:#9d94b8;font-size:13px;margin:0;font-family:sans-serif}
+.card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:24px 20px;text-align:center;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.card img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);box-shadow:0 0 0 8px rgba(139,92,246,0.12),0 15px 35px rgba(0,0,0,0.5);animation:puter 12s linear infinite;animation-play-state:paused}
 .card.playing img{animation-play-state:running}
 @keyframes puter{to{transform:rotate(360deg)}}
-#judul{font-size:22px;font-weight:900;margin-top:18px}
-.artist{color:#e9d5ff;font-size:13px}
-audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
-.badge{display:inline-block;background:#22c55e;color:#000;font-weight:bold;font-size:11px;padding:6px 14px;border-radius:20px;margin-top:12px}
-.lirik-box{margin-top:15px;width:100%;max-width:360px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:18px;text-align:center}
-.lirik-box h3{margin:0 0 12px;color:#facc15;font-size:15px}
-.lirik-line{font-size:15px;line-height:2.3;color:#888;transition:0.3s;padding:3px 8px;border-radius:10px}
-.lirik-line.active{color:white;font-weight:900;font-size:17px;text-shadow:0 0 15px #a855f7;background:rgba(168,85,247,0.35);transform:scale(1.04)}
-.lirik-line.done{color:#ccc}
-.footer{text-align:center;color:#888;font-size:11px;margin-top:25px}
+#judul{font-size:21px;margin-top:18px;font-weight:600}
+.artist{color:#a78bfa;font-size:12px;margin-top:4px;font-family:sans-serif;letter-spacing:1px}
+audio{width:100%;margin-top:18px;opacity:0.9}
+.lirik-box{margin-top:16px;width:100%;max-width:360px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:20px}
+.lirik-box h3{margin:0 0 14px;color:#c4b5fd;font-size:12px;letter-spacing:3px;text-align:center;font-family:sans-serif;font-weight:600}
+.lirik-line{font-size:15px;line-height:2.4;color:#6b6484;transition:0.4s;text-align:center;padding:2px 8px;border-radius:8px}
+.lirik-line.active{color:#fff;font-size:16px;background:rgba(139,92,246,0.22)}
+.lirik-line.done{color:#b8b0d0}
+.footer{text-align:center;color:#5b5470;font-size:11px;margin-top:24px;font-family:sans-serif;letter-spacing:1px}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div class="logo">🎧</div><h1>MUSIK MISTU</h1><p>✨ Hati-Hati di Jalan • Tulus ✨</p></div>
+<div class="top"><span>✦ Musik Mistu ✦</span><h1>Hati-Hati di Jalan</h1><p>Tulus — Album Manusia</p></div>
 
 <div class="card" id="card">
 <img src="https://i.ytimg.com/vi/_N6vSc_mT6I/hqdefault.jpg">
 <div id="judul">Hati-Hati di Jalan</div>
-<div class="artist">Tulus • Album Manusia</div>
+<div class="artist">TULUS</div>
 <audio id="audio" controls src="https://raw.githubusercontent.com/mistu123-bib/Musik-mistu/main/tiktokio.com1797674096_CxsuDJkuCUQY2pvdRYTE.mp3"></audio>
-<div><span class="badge">● LAGU FAVORIT MISTU</span></div>
 </div>
 
 <div class="lirik-box">
-<h3>🎤 LIRIK</h3>
+<h3>LIRIK</h3>
 <div id="lirik"></div>
 </div>
 
-<div class="footer">Made with 💜 by Mistu • Pontianak</div>
+<div class="footer">Made with love by Mistu • Pontianak</div>
 
 <script>
 const audio=document.getElementById('audio');
 const card=document.getElementById('card');
 const lirikEl=document.getElementById('lirik');
-// PATOKAN DARI KAMU: DETIK 12 = LAGU MULAI
-// Jadi lirik pertama pas di 12, sisanya ngikutin 3-4 detik per baris
+// PATOKAN FINAL DARI KAMU: DETIK 13 = LAGU MULAI
 const lirik=[
-{t:12,txt:"Perjalanan membawamu"},
-{t:16,txt:"Bertemu denganku"},
-{t:19,txt:"Ku bertemu kamu"},
-{t:23,txt:"Sepertimu yang kucari"},
-{t:27,txt:"Konon aku juga"},
-{t:31,txt:"Seperti yang kau cari"},
-{t:35,txt:"Kukira kita asam dan garam"},
-{t:39,txt:"Dan kita bertemu di belanga"},
-{t:43,txt:"Kisah yang ternyata tak seindah itu"},
-{t:48,txt:"Kukira kita akan bersama"},
-{t:52,txt:"Begitu banyak yang sama"},
-{t:56,txt:"Latarmu dan latarku"},
-{t:60,txt:"Kukira takkan ada kendala"},
-{t:64,txt:"Kukira ini kan mudah"},
-{t:68,txt:"Kau aku jadi kita"},
-{t:73,txt:"Kasih sayangmu membekas"},
-{t:77,txt:"Redam kini sudah pijar istimewa"},
-{t:82,txt:"Entah apa maksud dunia"},
-{t:86,txt:"Tentang ujung cerita"},
-{t:90,txt:"Kita tak bersama"},
-{t:95,txt:"Semoga rindu ini menghilang"},
-{t:99,txt:"Konon katanya waktu sembuhkan"},
-{t:104,txt:"Akan adakah lagi yang sepertimu?"},
-{t:110,txt:"Kukira kita akan bersama"},
-{t:114,txt:"Begitu banyak yang sama"},
-{t:118,txt:"Latarmu dan latarku"},
-{t:122,txt:"Kukira takkan ada kendala"},
-{t:126,txt:"Kukira ini kan mudah"},
-{t:130,txt:"Kau aku jadi kita"},
-{t:136,txt:"Kau melanjutkan perjalananmu"},
-{t:140,txt:"Ku melanjutkan perjalananku"},
-{t:146,txt:"Kukira kita akan bersama"},
-{t:150,txt:"Begitu banyak yang sama"},
-{t:154,txt:"Latarmu dan latarku"},
-{t:158,txt:"Kukira takkan ada kendala"},
-{t:162,txt:"Kukira ini kan mudah"},
-{t:166,txt:"Kau aku jadi kita"},
-{t:173,txt:"Hati-hati di jalan"},
-{t:179,txt:"Kamu harus hati-hati di jalan 💜"},
-{t:186,txt:"Hati-hati di jalan..."},
+{t:13,txt:"Perjalanan membawamu"},
+{t:17,txt:"Bertemu denganku"},
+{t:20,txt:"Ku bertemu kamu"},
+{t:24,txt:"Sepertimu yang kucari"},
+{t:28,txt:"Konon aku juga"},
+{t:32,txt:"Seperti yang kau cari"},
+{t:36,txt:"Kukira kita asam dan garam"},
+{t:40,txt:"Dan kita bertemu di belanga"},
+{t:44,txt:"Kisah yang ternyata tak seindah itu"},
+{t:49,txt:"Kukira kita akan bersama"},
+{t:53,txt:"Begitu banyak yang sama"},
+{t:57,txt:"Latarmu dan latarku"},
+{t:61,txt:"Kukira takkan ada kendala"},
+{t:65,txt:"Kukira ini kan mudah"},
+{t:69,txt:"Kau aku jadi kita"},
+{t:74,txt:"Kasih sayangmu membekas"},
+{t:78,txt:"Redam kini sudah pijar istimewa"},
+{t:83,txt:"Entah apa maksud dunia"},
+{t:87,txt:"Tentang ujung cerita"},
+{t:91,txt:"Kita tak bersama"},
+{t:96,txt:"Semoga rindu ini menghilang"},
+{t:100,txt:"Konon katanya waktu sembuhkan"},
+{t:105,txt:"Akan adakah lagi yang sepertimu?"},
+{t:111,txt:"Kukira kita akan bersama"},
+{t:115,txt:"Begitu banyak yang sama"},
+{t:119,txt:"Latarmu dan latarku"},
+{t:123,txt:"Kukira takkan ada kendala"},
+{t:127,txt:"Kukira ini kan mudah"},
+{t:131,txt:"Kau aku jadi kita"},
+{t:137,txt:"Kau melanjutkan perjalananmu"},
+{t:141,txt:"Ku melanjutkan perjalananku"},
+{t:147,txt:"Kukira kita akan bersama"},
+{t:151,txt:"Begitu banyak yang sama"},
+{t:155,txt:"Latarmu dan latarku"},
+{t:159,txt:"Kukira takkan ada kendala"},
+{t:163,txt:"Kukira ini kan mudah"},
+{t:167,txt:"Kau aku jadi kita"},
+{t:174,txt:"Hati-hati di jalan"},
+{t:180,txt:"Kamu harus hati-hati di jalan"},
+{t:187,txt:"Hati-hati di jalan..."},
 ];
 lirikEl.innerHTML=lirik.map(l=>`<div class="lirik-line">${l.txt}</div>`).join('');
 audio.onplay=()=>card.classList.add('playing');
