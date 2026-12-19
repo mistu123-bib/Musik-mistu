@@ -46,7 +46,7 @@ audio{width:100%;margin-top:18px;filter:drop-shadow(0 0 10px #a855f7)}
 </div>
 
 <div class="lirik-box">
-<h3>🎤 LIRIK - AUTO NGIKUTIN LAGU</h3>
+<h3>🎤 LIRIK - FULL SAMPE HABIS</h3>
 <div id="lirik"></div>
 <div id="waktu">🎵 Tekan Play, lirik akan nyala sendiri</div>
 <div class="bar"><div id="progress"></div></div>
@@ -60,29 +60,50 @@ const card=document.getElementById('card');
 const lirikEl=document.getElementById('lirik');
 const progress=document.getElementById('progress');
 const waktuEl=document.getElementById('waktu');
-// LIRIK SESUAI LAGU ASLI - URUTAN BENER
+// LIRIK FULL SAMPE HABIS + TIMING DIMAJUIN BIAR NGGAK TELAT
 const lirik=[
-{t:13,txt:"Perjalanan membawamu"},
-{t:18,txt:"Bertemu denganku"},
-{t:22,txt:"Ku bertemu kamu"},
-{t:27,txt:"Sepertimu yang kucari"},
-{t:32,txt:"Konon aku juga"},
-{t:36,txt:"Seperti yang kau cari"},
-{t:42,txt:"Kukira kita akan bersama"},
-{t:48,txt:"Begitu banyak yang sama"},
-{t:54,txt:"Latarmu dan latarku"},
-{t:60,txt:"Kukira takkan ada kendala"},
-{t:66,txt:"Kukira ini kan mudah"},
-{t:73,txt:"Kau melanjutkan perjalananmu"},
-{t:79,txt:"Ku melanjutkan perjalananku"},
-{t:86,txt:"Hati-hati di jalan"},
-{t:92,txt:"Kamu harus hati-hati di jalan"},
-{t:99,txt:"Meski kita tak lagi bersama"},
-{t:106,txt:"Kita pernah saling tertawa"},
-{t:112,txt:"Dan saling menguatkan"},
-{t:118,txt:"Kini kita hanya saling mendoakan"},
-{t:125,txt:"Semoga kau selalu bahagia"},
-{t:132,txt:"Hati-hati di jalan 💜"},
+{t:11,txt:"Perjalanan membawamu"},
+{t:15,txt:"Bertemu denganku"},
+{t:18,txt:"Ku bertemu kamu"},
+{t:23,txt:"Sepertimu yang kucari"},
+{t:27,txt:"Konon aku juga"},
+{t:30,txt:"Seperti yang kau cari"},
+{t:35,txt:"Kukira kita asam dan garam"},
+{t:39,txt:"Dan kita bertemu di belanga"},
+{t:44,txt:"Kisah yang ternyata tak seindah itu"},
+{t:49,txt:"Kukira kita akan bersama"},
+{t:53,txt:"Begitu banyak yang sama"},
+{t:57,txt:"Latarmu dan latarku"},
+{t:61,txt:"Kukira takkan ada kendala"},
+{t:65,txt:"Kukira ini kan mudah"},
+{t:69,txt:"Kau aku jadi kita"},
+{t:74,txt:"Kasih sayangmu membekas"},
+{t:79,txt:"Redam kini sudah pijar istimewa"},
+{t:84,txt:"Entah apa maksud dunia"},
+{t:88,txt:"Tentang ujung cerita"},
+{t:91,txt:"Kita tak bersama"},
+{t:96,txt:"Semoga rindu ini menghilang"},
+{t:101,txt:"Konon katanya waktu sembuhkan"},
+{t:106,txt:"Akan adakah lagi yang sepertimu?"},
+{t:112,txt:"Kukira kita akan bersama"},
+{t:116,txt:"Begitu banyak yang sama"},
+{t:120,txt:"Latarmu dan latarku"},
+{t:124,txt:"Kukira takkan ada kendala"},
+{t:128,txt:"Kukira ini kan mudah"},
+{t:132,txt:"Kau aku jadi kita"},
+{t:137,txt:"Kau melanjutkan perjalananmu"},
+{t:142,txt:"Ku melanjutkan perjalananku"},
+{t:148,txt:"Kukira kita akan bersama"},
+{t:153,txt:"Begitu banyak yang sama"},
+{t:157,txt:"Latarmu dan latarku"},
+{t:161,txt:"Kukira takkan ada kendala"},
+{t:165,txt:"Kukira ini kan mudah"},
+{t:169,txt:"Kau aku jadi kita"},
+{t:176,txt:"Kukira kita akan bersama"},
+{t:181,txt:"Hati-hati di jalan"},
+{t:187,txt:"Kamu harus hati-hati di jalan 💜"},
+{t:195,txt:"Hati-hati di jalan..."},
+{t:205,txt:"Terima kasih sudah mendengarkan 💜"},
 ];
 lirikEl.innerHTML=lirik.map((l,i)=>`<div class="lirik-line" id="line${i}">${l.txt}</div>`).join('');
 audio.onplay=()=>card.classList.add('playing');
@@ -93,7 +114,6 @@ audio.ontimeupdate=()=>{
   if(audio.duration) progress.style.width=(cur/audio.duration*100)+"%";
   let m=Math.floor(cur/60), s=Math.floor(cur%60);
   waktuEl.innerText="⏱ "+m+":"+(s<10?"0":"")+s;
-  // FIX: pas intro (sebelum detik 13) NGGAK ADA yang nyala
   let aktif=-1;
   lirik.forEach((l,i)=>{ if(cur>=l.t) aktif=i; });
   if(aktif!==lastAktif){
